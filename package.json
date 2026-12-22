@@ -1,0 +1,19 @@
+{
+  "name": "3d-model-viewer",
+  "productName": "3D Model Viewer",
+  "version": "1.0.0",
+  "description": "3D Model Viewer - Production CAD and 3D Model Viewing Platform",
+  "main": "desktop-packager/main.cjs",
+  "scripts": {
+    "start": "START_3D_MODEL_VIEWER.bat",
+    "dev": "npm --prefix frontend run dev",
+    "dev:backend": "backend\\venv\\Scripts\\python.exe backend\\app.py",
+    "build": "build.bat",
+    "dev:frontend": "npm --prefix frontend run dev:frontend",
+    "build:frontend": "npm --prefix frontend run build",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.0"
+  }
+}

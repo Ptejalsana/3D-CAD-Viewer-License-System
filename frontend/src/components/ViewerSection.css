@@ -1,0 +1,500 @@
+/* =====================================================
+   MAIN VIEWER
+   ===================================================== */
+
+.viewer-section {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+
+/* =====================================================
+   NAVIGATION WIDGET
+   ===================================================== */
+
+.navigation-widget {
+  position: absolute;
+
+  top: 22px;
+  right: 22px;
+
+  width: 150px;
+  height: 170px;
+
+  pointer-events: auto;
+
+  z-index: 1000;
+
+  user-select: none;
+}
+
+
+/* =====================================================
+   HOME BUTTON
+   ===================================================== */
+
+.home-button {
+  position: absolute;
+
+  top: 0;
+  right: 0;
+
+  width: 30px;
+  height: 30px;
+
+  border: 1px solid #b8b8b8;
+  border-radius: 5px;
+
+  background: rgba(255, 255, 255, 0.92);
+
+  color: #555;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.15);
+
+  transition: 0.2s ease;
+}
+
+.home-button:hover {
+  background: #f0f0f0;
+  color: #111;
+}
+
+
+/* =====================================================
+   CUBE WRAPPER
+   ===================================================== */
+
+.cube-wrapper {
+  position: absolute;
+
+  top: 30px;
+  left: 25px;
+
+  width: 100px;
+  height: 100px;
+
+  perspective: 500px;
+}
+
+
+/* =====================================================
+   3D CUBE
+   ===================================================== */
+
+.navigation-cube {
+  position: relative;
+
+  width: 70px;
+  height: 70px;
+
+  margin: 15px;
+
+  transform-style: preserve-3d;
+
+  transform:
+    rotateX(-25deg)
+    rotateY(35deg);
+
+  transition: transform 0.4s ease;
+}
+
+
+/* =====================================================
+   CUBE FACES
+   ===================================================== */
+
+.cube-face {
+  position: absolute;
+
+  width: 70px;
+  height: 70px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  font-size: 8px;
+  font-weight: 600;
+
+  color: #555;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,0.96),
+      rgba(220,220,220,0.92)
+    );
+
+  border: 1px solid #999;
+
+  cursor: pointer;
+
+  box-sizing: border-box;
+
+  backface-visibility: visible;
+
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.cube-face:hover {
+  background: #d8d8d8;
+  color: #111;
+}
+
+
+/* =====================================================
+   FRONT
+   ===================================================== */
+
+.cube-front {
+  transform: translateZ(35px);
+}
+
+
+/* =====================================================
+   BACK
+   ===================================================== */
+
+.cube-back {
+  transform:
+    rotateY(180deg)
+    translateZ(35px);
+}
+
+
+/* =====================================================
+   RIGHT
+   ===================================================== */
+
+.cube-right {
+  transform:
+    rotateY(90deg)
+    translateZ(35px);
+}
+
+
+/* =====================================================
+   LEFT
+   ===================================================== */
+
+.cube-left {
+  transform:
+    rotateY(-90deg)
+    translateZ(35px);
+}
+
+
+/* =====================================================
+   TOP
+   ===================================================== */
+
+.cube-top {
+  transform:
+    rotateX(90deg)
+    translateZ(35px);
+}
+
+
+/* =====================================================
+   BOTTOM
+   ===================================================== */
+
+.cube-bottom {
+  transform:
+    rotateX(-90deg)
+    translateZ(35px);
+}
+
+.navigation-mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  background: #fff;
+}
+
+.navigation-mode-toggle button {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 9px;
+  border: 0;
+  background: transparent;
+  color: #374151;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.navigation-mode-toggle button + button {
+  border-left: 1px solid #e5e7eb;
+}
+
+.navigation-mode-toggle button[aria-pressed="true"] {
+  background: #dcfce7;
+  color: #047857;
+}
+
+.projection-mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  background: #fff;
+}
+
+.projection-mode-toggle button {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 9px;
+  border: 0;
+  background: transparent;
+  color: #374151;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.projection-mode-toggle button + button {
+  border-left: 1px solid #e5e7eb;
+}
+
+.projection-mode-toggle button[aria-pressed="true"] {
+  background: #dcfce7;
+  color: #047857;
+}
+
+.viewer-view-toolbar {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  width: 100%;
+}
+
+.view-control-trigger {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  background: #fff;
+  color: #1f2937;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.view-control-trigger:hover,
+.view-control-trigger:focus-visible {
+  border-color: #10b981;
+  color: #047857;
+  outline: none;
+}
+
+.view-control-popover {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 220px;
+}
+
+.view-control-popover-label {
+  color: #6b7280;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.view-option-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.view-option-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.view-option-button {
+  min-height: 32px;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  background: #fff;
+  color: #374151;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.view-option-button:hover,
+.view-option-button:focus-visible {
+  border-color: #10b981;
+  background: #ecfdf5;
+  color: #047857;
+  outline: none;
+}
+
+@media (max-width: 900px) {
+  .converter-shell {
+    height: 100dvh !important;
+  }
+
+  .converter-content {
+    flex-direction: column !important;
+    overflow-y: auto !important;
+  }
+
+  .viewer-column {
+    flex: 0 0 58dvh !important;
+    min-height: 340px;
+  }
+
+  .viewer-surface {
+    min-height: 0;
+  }
+
+  .control-panel {
+    width: 100% !important;
+    min-width: 0;
+    height: 42dvh !important;
+    flex: 0 0 42dvh;
+    border-top: 1px solid #e5e7eb;
+    border-left: 0 !important;
+  }
+
+  .control-panel > div:first-child > div:first-child {
+    padding: 12px 16px !important;
+  }
+
+  .control-panel > div:first-child > div:last-child {
+    padding: 12px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .viewer-view-toolbar {
+    gap: 5px;
+  }
+
+  .view-control-trigger {
+    min-height: 36px;
+    gap: 5px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  .navigation-mode-toggle button {
+    min-height: 32px;
+    gap: 3px;
+    padding: 0 6px;
+    font-size: 10px;
+  }
+
+  .projection-mode-toggle button {
+    min-height: 32px;
+    padding: 0 6px;
+    font-size: 10px;
+  }
+
+  .navigation-widget {
+    top: auto !important;
+    right: 8px !important;
+    bottom: 8px;
+    transform: scale(0.78);
+    transform-origin: bottom right;
+  }
+
+  .viewer-column {
+    flex-basis: 56dvh !important;
+    min-height: 320px;
+  }
+
+  .control-panel {
+    height: 44dvh !important;
+    flex-basis: 44dvh;
+  }
+}
+
+
+/* =====================================================
+   XYZ AXES
+   ===================================================== */
+
+.axis-x,
+.axis-y,
+.axis-z {
+  position: absolute;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  z-index: 20;
+}
+
+
+/* X = RED */
+
+.axis-x {
+  right: 2px;
+  bottom: 28px;
+
+  color: #e53935;
+}
+
+
+/* Y = GREEN */
+
+.axis-y {
+  left: 5px;
+  bottom: 28px;
+
+  color: #43a047;
+}
+
+
+/* Z = BLUE */
+
+.axis-z {
+  left: 67px;
+  top: 18px;
+
+  color: #1976d2;
+}
+
+
+/* =====================================================
+   HIDDEN CANVAS
+   ===================================================== */
+
+.nav-cube-canvas-hidden {
+  display: none;
+}

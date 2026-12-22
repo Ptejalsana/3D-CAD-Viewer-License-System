@@ -1,0 +1,61 @@
+{
+  "name": "3d-model-viewer",
+  "productName": "3D Model Viewer",
+  "version": "1.0.0",
+  "description": "3D Model Viewer Desktop Suite",
+  "main": "main.cjs",
+  "author": "3D Model Viewer Team",
+  "devDependencies": {
+    "electron": "33.2.0"
+  },
+  "build": {
+    "electronVersion": "33.2.0",
+    "appId": "com.modelviewer.app",
+    "productName": "3D Model Viewer",
+    "icon": "icon.ico",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "icon.ico",
+      "frontend/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "icon.ico",
+        "to": "icon.ico"
+      },
+      {
+        "from": "bin",
+        "to": "bin"
+      },
+      {
+        "from": ".env",
+        "to": ".env"
+      }
+    ],
+    "win": {
+      "icon": "icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "3D Model Viewer",
+      "include": "installer.nsh"
+    }
+  }
+}

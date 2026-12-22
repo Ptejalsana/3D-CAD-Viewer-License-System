@@ -1,0 +1,54 @@
+# ==========================================
+# 3D Model Viewer - Git Ignore Rules
+# ==========================================
+
+# Dependencies
+node_modules/
+venv/
+.venv/
+env/
+
+# Python cache & compilation
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+build/
+backend/build/
+*.spec.bak
+
+# Runtime & Temporary Test Artifacts
+backend/output/*
+!backend/output/.gitkeep
+backend/input/*
+!backend/input/.gitkeep
+*.log
+crash.txt
+
+# Operating System & IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Build Staging & Compiled Artifacts / Installers
+desktop-packager/app-staging/
+desktop-packager/bin/
+desktop-packager/dist/
+desktop-packager/frontend/
+frontend/dist/
+backend/dist/
+src-tauri/target/
+src-tauri/bin/*.exe
+*.exe
+*.msi
+
+# Secrets, Private Keys & Machine Licenses
+.env
+backend/.env
+desktop-packager/.env
+private_key.pem
+ed25519_private_key.pem
+*private_key*.pem
+*.lic
+!backend/.env.example
